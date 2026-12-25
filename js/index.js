@@ -867,7 +867,8 @@ async function finish(timedOut = false) {
       if (p >= 80) {
         Tamareen.confetti?.();
       }
-      Tamareen.recordActivity?.(user?.id || "guest", questions.length);
+      const activityUser = (await Tamareen.session().catch(() => null))?.user?.id;
+      Tamareen.recordActivity?.(activityUser || "guest", questions.length);
       renderTopicBreakdown();
       renderFlaggedSummary();
       await showAdaptiveRecommendation();
